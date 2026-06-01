@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/>
+<meta name="theme-color" content="#0D1409"/>
+<title>AgriCloud</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=DM+Serif+Display&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+:root{
+  --bg:#0D1409;--bg2:#131A0F;--bg3:#1A2214;--bg4:#222E19;
+  --border:#2A3820;--border2:#344528;
+  --text:#E8EDE4;--text2:#9BA89A;--text3:#657564;
+  --green:#4ADE80;--green2:#22C55E;--green3:#16A34A;--green4:#166534;
+  --gold:#F59E0B;--red:#F87171;--red2:#EF4444;--blue:#60A5FA;--purple:#A78BFA;
+}
+html,body{height:100%;font-family:'Inter',sans-serif;font-size:14px;background:var(--bg);color:var(--text);overflow-x:hidden;}
+body.rtl{font-family:'Tajawal',sans-serif;}
+::-webkit-scrollbar{width:4px;height:4px;}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+::-webkit-scrollbar-track{background:transparent;}
+
+/* LAYOUT */
+#shell{display:flex;height:100vh;overflow:hidden;}
+#sidebar{width:240px;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;flex-shrink:0;overflow-y:auto;transition:transform .25s ease;}
+#main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+#topbar{height:56px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 24px;flex-shrink:0;}
+#content{flex:1;overflow-y:auto;padding:24px;}
+
+/* SIDEBAR */
+.sb-logo{padding:20px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);}
+.sb-logo-mark{width:32px;height:32px;background:var(--green3);border-radius:8px;display:flex;align-items:center;justify-content:center;}
+.sb-logo-mark i{color:#fff;font-size:17px;}
+.sb-logo-name{font-size:15px;font-weight:700;color:var(--text);letter-spacing:-.02em;}
+.sb-logo-name span{color:var(--green);}
+.sb-sec{padding:16px 16px 4px;font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--text3);text-transform:uppercase;}
+.sb-nav{padding:4px 8px;}
+.sb-btn{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;cursor:pointer;color:var(--text2);font-size:13px;font-weight:500;transition:all .15s;border:none;background:none;width:100%;text-align:left;}
+body.rtl .sb-btn{text-align:right;}
+.sb-btn i{font-size:17px;flex-shrink:0;}
+.sb-btn:hover{background:var(--bg3);color:var(--text);}
+.sb-btn.on{background:var(--bg4);color:var(--green);}
+.sb-btn.on i{color:var(--green);}
+.sb-badge{margin-left:auto;background:rgba(74,222,128,.15);color:var(--green);font-size:10px;font-weight:700;padding:2px 6px;border-radius:4px;}
+body.rtl .sb-badge{margin-left:0;margin-right:auto;}
+.sb-bottom{margin-top:auto;border-top:1px solid var(--border);padding:12px 8px;}
+.sb-profile{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:8px;cursor:pointer;transition:background .15s;}
+.sb-profile:hover{background:var(--bg3);}
+.sb-av{width:32px;height:32px;border-radius:50%;background:var(--green4);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--green);flex-shrink:0;}
+.sb-pname{font-size:13px;font-weight:500;color:var(--text);}
+.sb-prole{font-size:10px;color:var(--text3);margin-top:1px;}
+
+/* TOPBAR */
+.tb-title{font-size:15px;font-weight:600;color:var(--text);letter-spacing:-.01em;}
+.tb-sub{font-size:11px;color:var(--text3);margin-top:1px;}
+.tb-right{display:flex;align-items:center;gap:8px;}
+.tb-icon-btn{width:34px;height:34px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--text2);font-size:16px;transition:all .15s;position:relative;}
+.tb-icon-btn:hover{border-color:var(--border2);color:var(--text);}
+.notif-dot{position:absolute;top:6px;right:6px;width:6px;height:6px;background:var(--gold);border-radius:50%;border:1.5px solid var(--bg);}
+.lang-sw{display:flex;background:var(--bg3);border:1px solid var(--border);border-radius:8px;overflow:hidden;}
+.lang-opt{padding:5px 10px;font-size:11px;font-weight:600;cursor:pointer;border:none;background:none;color:var(--text3);transition:all .15s;}
+.lang-opt.on{background:var(--green4);color:var(--green);}
+
+/* MOBILE */
+#mob-bar{display:none;background:var(--bg2);border-bottom:1px solid var(--border);padding:12px 16px;align-items:center;justify-content:space-between;flex-shrink:0;}
+.mob-menu{width:36px;height:36px;border:1px solid var(--border);border-radius:8px;display:flex;align-items:center;justify-content:center;cursor:pointer;background:var(--bg3);color:var(--text2);font-size:18px;}
+.mob-logo{font-size:15px;font-weight:700;color:var(--text);}
+.mob-logo span{color:var(--green);}
+#sb-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:99;}
+#sb-overlay.on{display:block;}
+
+/* PAGES */
+.page{display:none;}
+.page.on{display:block;animation:fadeUp .2s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(5px);}to{opacity:1;transform:translateY(0);}}
+
+/* GRIDS */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.g-dash{display:grid;grid-template-columns:1fr 340px;gap:18px;align-items:start;}
+
+/* CARDS */
+.card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;padding:20px;}
+.card-sm{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;}
+.card-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);margin-bottom:14px;}
+.sec{margin-bottom:18px;}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.sec-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);}
+.sec-link{font-size:12px;color:var(--green);font-weight:500;cursor:pointer;border:none;background:none;display:flex;align-items:center;gap:3px;}
+.pg-hd{margin-bottom:20px;}
+.pg-h1{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);margin-bottom:3px;}
+.pg-sub{font-size:12px;color:var(--text3);}
+
+/* PORTFOLIO HERO */
+.port-hero{background:var(--bg2);border:1px solid var(--border);border-radius:20px;padding:24px 28px;margin-bottom:18px;position:relative;overflow:hidden;}
+.port-hero::before{content:'';position:absolute;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle,rgba(74,222,128,.06),transparent 70%);top:-80px;right:-60px;pointer-events:none;}
+.port-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;}
+.port-greet{font-size:12px;color:var(--text3);margin-bottom:3px;}
+.port-name{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);}
+.port-status{display:flex;align-items:center;gap:6px;background:rgba(74,222,128,.1);border:1px solid rgba(74,222,128,.2);padding:5px 12px;border-radius:20px;font-size:11px;font-weight:600;color:var(--green);}
+.blink-dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 2s infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.3;}}
+.port-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border-radius:12px;overflow:hidden;}
+.ps{background:var(--bg2);padding:16px 20px;}
+.ps-val{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);margin-bottom:3px;}
+.ps-lbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);}
+.ps-chg{font-size:10px;margin-top:4px;}
+.up{color:var(--green);}
+.dn{color:var(--red);}
+.neu{color:var(--text3);}
+
+/* UNIT CARDS */
+.unit-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:all .2s;}
+.unit-card:hover{border-color:var(--green3);transform:translateY(-1px);}
+.uc-hero{height:130px;position:relative;overflow:hidden;}
+.uc-hero-bg{position:absolute;inset:0;}
+.bg-land{background:linear-gradient(150deg,#0d2a0a,#1a4a12,#2a6a1a);}
+.bg-green{background:linear-gradient(150deg,#051a13,#0a3a25,#125a38);}
+.bg-sheep{background:linear-gradient(150deg,#1a1005,#3a2510,#5a3a18);}
+.uc-camstrip{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;opacity:.55;}
+.uc-cam{background:#000;overflow:hidden;}
+.uc-cam canvas{width:100%;height:100%;display:block;}
+.uc-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.88) 0%,rgba(0,0,0,.05) 60%);}
+.uc-live{position:absolute;top:8px;right:8px;z-index:2;display:flex;align-items:center;gap:3px;background:rgba(0,0,0,.55);padding:3px 7px;border-radius:4px;}
+.live-dot{width:5px;height:5px;background:#ff4444;border-radius:50%;animation:blink 1.2s infinite;}
+.uc-bottom{position:absolute;bottom:10px;left:12px;right:12px;z-index:2;}
+.uc-type{font-size:9px;font-weight:700;letter-spacing:.1em;color:rgba(255,255,255,.45);margin-bottom:3px;text-transform:uppercase;}
+.uc-name{font-size:13px;font-weight:600;color:#fff;line-height:1.3;}
+.uc-body{padding:12px 14px 14px;}
+.uc-stage-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;}
+.uc-stage{font-size:11px;font-weight:600;color:var(--green);}
+.uc-pct{font-size:11px;font-weight:600;color:var(--text3);}
+.prog-track{height:3px;background:var(--bg4);border-radius:2px;overflow:hidden;margin-bottom:8px;}
+.prog-fill{height:100%;border-radius:2px;}
+.pf-green{background:var(--green3);}
+.pf-gold{background:var(--gold);}
+.uc-meta{display:flex;justify-content:space-between;align-items:center;}
+.uc-cost{font-family:'DM Serif Display',serif;font-size:16px;color:var(--text);}
+.uc-cycle{font-size:10px;color:var(--text3);}
+
+/* WALLET HERO */
+.w-hero{background:linear-gradient(135deg,#0d2a0a,#1a4a16,#0d1f0a);border:1px solid var(--green4);border-radius:20px;padding:24px;margin-bottom:14px;position:relative;overflow:hidden;}
+.w-hero::after{content:'';position:absolute;width:180px;height:180px;border-radius:50%;background:rgba(74,222,128,.05);bottom:-70px;right:-30px;pointer-events:none;}
+.w-label{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(74,222,128,.55);margin-bottom:6px;}
+.w-amount{font-family:'DM Serif Display',serif;font-size:36px;color:var(--green);line-height:1;margin-bottom:3px;letter-spacing:-.02em;}
+.w-sub{font-size:11px;color:rgba(74,222,128,.45);}
+.w-actions{display:flex;gap:8px;margin-top:16px;position:relative;z-index:1;}
+.w-btn{flex:1;padding:9px;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;border:none;display:flex;align-items:center;justify-content:center;gap:5px;transition:all .15s;}
+.w-prim{background:var(--green3);color:#fff;}
+.w-prim:hover{background:var(--green2);}
+.w-ghost{background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.1);}
+.w-ghost:hover{background:rgba(255,255,255,.12);}
+
+/* TIMELINE */
+.tl{position:relative;padding:4px 0;}
+.tl-line{position:absolute;left:13px;top:16px;bottom:16px;width:1px;background:var(--border2);}
+body.rtl .tl-line{left:auto;right:13px;}
+.tl-item{display:flex;gap:14px;padding:9px 0;position:relative;}
+body.rtl .tl-item{flex-direction:row-reverse;}
+.tl-dot{width:27px;height:27px;border-radius:50%;border:2px solid var(--border2);background:var(--bg2);display:flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;z-index:1;}
+.tl-dot.done{background:var(--green4);border-color:var(--green3);}
+.tl-dot.done i{color:var(--green);}
+.tl-dot.active{background:rgba(245,158,11,.12);border-color:var(--gold);box-shadow:0 0 0 4px rgba(245,158,11,.08);}
+.tl-dot.active i{color:var(--gold);}
+.tl-dot.future{opacity:.35;}
+.tl-dot.future i{color:var(--text3);}
+.tl-body{flex:1;padding-top:3px;}
+.tl-name{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.tl-name.active{color:var(--gold);}
+.tl-date{font-size:11px;color:var(--text3);margin-bottom:3px;}
+.tl-desc{font-size:12px;color:var(--text2);line-height:1.55;}
+.tl-tasks{margin-top:8px;display:flex;flex-direction:column;gap:4px;}
+.tl-task{display:flex;align-items:center;gap:6px;font-size:11px;}
+.tl-task.done{color:var(--text3);}
+.tl-task.done i{color:var(--green3);}
+.tl-task.wip{color:var(--text);font-weight:500;}
+.tl-task.wip i{color:var(--gold);}
+.tl-task.pend{color:var(--text3);opacity:.45;}
+
+/* RISK */
+.risk-row{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);}
+.risk-row:last-child{border:none;}
+.risk-name{font-size:12px;color:var(--text2);width:108px;flex-shrink:0;}
+.risk-track{flex:1;height:4px;background:var(--bg4);border-radius:2px;overflow:hidden;}
+.risk-bar{height:100%;border-radius:2px;}
+.rb-low{background:var(--green2);}
+.rb-med{background:var(--gold);}
+.rb-high{background:var(--red2);}
+.risk-tag{font-size:10px;font-weight:600;width:26px;text-align:right;}
+.rt-low{color:var(--green);}
+.rt-med{color:var(--gold);}
+.rt-high{color:var(--red);}
+
+/* COST BARS */
+.cost-row{display:flex;align-items:center;gap:10px;padding:5px 0;}
+.cost-name{font-size:11px;color:var(--text2);width:88px;flex-shrink:0;}
+.cost-track{flex:1;height:6px;background:var(--bg4);border-radius:3px;overflow:hidden;}
+.cost-bar{height:100%;border-radius:3px;}
+.cost-val{font-size:11px;font-weight:600;color:var(--text);width:56px;text-align:right;}
+
+/* ACTIVITY */
+.act-row{display:flex;align-items:flex-start;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);}
+.act-row:last-child{border:none;}
+.act-ico{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+.act-body{flex:1;}
+.act-title{font-size:12px;font-weight:500;color:var(--text);margin-bottom:1px;}
+.act-sub{font-size:11px;color:var(--text3);}
+.act-time{font-size:10px;color:var(--text3);flex-shrink:0;white-space:nowrap;}
+
+/* TRANSACTIONS */
+.tx-row{display:flex;align-items:center;gap:11px;padding:11px 0;border-bottom:1px solid var(--border);}
+.tx-row:last-child{border:none;}
+.tx-ico{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.tx-body{flex:1;}
+.tx-title{font-size:12px;font-weight:500;color:var(--text);}
+.tx-date{font-size:10px;color:var(--text3);margin-top:1px;}
+.tx-pos{font-size:13px;font-weight:700;color:var(--green);}
+.tx-neg{font-size:13px;font-weight:700;color:var(--red);}
+
+/* CAMERAS */
+.cam-hero{background:#000;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:12px;}
+.cam-main{position:relative;aspect-ratio:16/9;}
+.cam-main canvas{width:100%;height:100%;display:block;}
+.cam-hud-tl{position:absolute;top:10px;left:10px;display:flex;gap:6px;align-items:center;}
+.cam-live-badge{display:flex;align-items:center;gap:4px;background:rgba(0,0,0,.6);padding:3px 8px;border-radius:4px;}
+.cam-lbl{background:rgba(0,0,0,.5);padding:3px 8px;border-radius:4px;font-size:10px;font-weight:600;color:rgba(255,255,255,.85);}
+.cam-ctrls{position:absolute;bottom:10px;right:10px;display:flex;gap:5px;}
+.cam-ctrl{width:28px;height:28px;background:rgba(0,0,0,.5);border:none;border-radius:5px;color:rgba(255,255,255,.7);font-size:13px;cursor:pointer;display:flex;align-items:center;justify-content:center;}
+.cam-ctrl:hover{background:rgba(0,0,0,.7);color:#fff;}
+.cam-sensors{display:flex;gap:6px;padding:10px 12px;flex-wrap:wrap;}
+.sensor{background:var(--bg3);border-radius:6px;padding:6px 10px;}
+.sensor-lbl{font-size:9px;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:2px;}
+.sensor-val{font-size:13px;font-weight:600;color:var(--text);}
+.cam-thumbs{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;padding:0 12px 12px;}
+.cam-thumb{aspect-ratio:16/9;border-radius:5px;overflow:hidden;cursor:pointer;border:1.5px solid transparent;transition:all .15s;position:relative;}
+.cam-thumb canvas{width:100%;height:100%;display:block;}
+.cam-thumb.on{border-color:var(--gold);}
+.cam-thumb-lbl{position:absolute;bottom:2px;left:3px;font-size:7px;font-weight:700;color:rgba(255,255,255,.55);}
+
+/* KPI ROW */
+.kpi-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;margin-bottom:18px;}
+.kpi{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:14px 16px;flex-shrink:0;min-width:136px;}
+.kpi-val{font-family:'DM Serif Display',serif;font-size:22px;color:var(--text);margin:6px 0 2px;}
+.kpi-lbl{font-size:10px;color:var(--text3);}
+.kpi-chg{font-size:10px;margin-top:4px;}
+
+/* UNIT PILLS */
+.pills{display:flex;gap:6px;margin-bottom:14px;overflow-x:auto;padding-bottom:2px;}
+.pill{display:flex;align-items:center;gap:5px;padding:6px 13px;border-radius:20px;border:1px solid var(--border);cursor:pointer;background:none;color:var(--text2);font-size:12px;font-weight:500;transition:all .18s;white-space:nowrap;font-family:inherit;}
+.pill:hover{border-color:var(--border2);color:var(--text);}
+.pill.on{border-color:var(--green3);background:rgba(22,163,74,.1);color:var(--green);}
+
+/* MARKETPLACE */
+.mk-card{background:var(--bg2);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;transition:all .2s;}
+.mk-card:hover{border-color:var(--border2);transform:translateY(-1px);}
+.mk-hero{height:110px;display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;}
+.mk-body{padding:14px 16px;}
+.mk-name{font-size:14px;font-weight:600;color:var(--text);margin-bottom:4px;}
+.mk-desc{font-size:11px;color:var(--text3);line-height:1.5;margin-bottom:10px;}
+.mk-price{font-family:'DM Serif Display',serif;font-size:18px;color:var(--text);}
+.mk-unit{font-size:10px;color:var(--text3);}
+.mk-feat{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--text2);padding:2px 0;}
+.mk-feat i{color:var(--green3);font-size:12px;}
+
+/* PROFILE */
+.prof-row{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--border);cursor:pointer;transition:opacity .15s;}
+.prof-row:hover{opacity:.7;}
+.prof-row:last-child{border:none;}
+.prof-ico{width:32px;height:32px;border-radius:8px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;}
+.prof-lbl{flex:1;font-size:13px;font-weight:500;color:var(--text);}
+.prof-val{font-size:11px;color:var(--text3);}
+
+/* BADGES */
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:5px;font-size:10px;font-weight:600;}
+.badge-green{background:rgba(74,222,128,.1);color:var(--green);border:1px solid rgba(74,222,128,.18);}
+.badge-gold{background:rgba(245,158,11,.1);color:var(--gold);border:1px solid rgba(245,158,11,.18);}
+.badge-red{background:rgba(248,113,113,.1);color:var(--red);border:1px solid rgba(248,113,113,.18);}
+.badge-blue{background:rgba(96,165,250,.1);color:var(--blue);border:1px solid rgba(96,165,250,.18);}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 16px;border-radius:8px;font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;border:none;transition:all .15s;}
+.btn-green{background:var(--green3);color:#fff;}
+.btn-green:hover{background:var(--green2);}
+.btn-ghost{background:var(--bg3);color:var(--text2);border:1px solid var(--border);}
+.btn-ghost:hover{border-color:var(--border2);color:var(--text);}
+.btn-full{width:100%;}
+
+/* CHART */
+.chart-wrap{height:150px;position:relative;}
+
+/* DIVIDER */
+.divr{height:1px;background:var(--border);margin:12px 0;}
+
+@media(max-width:900px){
+  .g-dash{grid-template-columns:1fr;}
+  .g3{grid-template-columns:1fr 1fr;}
+}
+@media(max-width:768px){
+  #sidebar{position:fixed;inset-y:0;left:0;z-index:200;transform:translateX(-100%);}
+  body.rtl #sidebar{left:auto;right:0;transform:translateX(100%);}
+  #sidebar.open{transform:translateX(0);}
+  #mob-bar{display:flex;}
+  #topbar{display:none;}
+  #content{padding:16px;}
+  .g3{grid-template-columns:1fr;}
+  .g2{grid-template-columns:1fr;}
+  .g4{grid-template-columns:1fr 1fr;}
+  .port-stats{grid-template-columns:1fr 1fr 1fr;}
+  .cam-thumbs{grid-template-columns:repeat(3,1fr);}
+  .kpi-row{flex-wrap:nowrap;}
+}
+@media(max-width:480px){
+  .g4{grid-template-columns:1fr;}
+  .port-stats{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+<div id="sb-overlay" onclick="closeSb()"></div>
+<div id="shell">
+
+<!-- SIDEBAR -->
+<aside id="sidebar">
+  <div class="sb-logo">
+    <div class="sb-logo-mark"><i class="ti ti-plant-2"></i></div>
+    <div class="sb-logo-name">Agri<span>Cloud</span></div>
+  </div>
+  <div class="sb-sec" id="sb-s1">Portfolio</div>
+  <div class="sb-nav">
+    <button class="sb-btn on" data-p="overview" onclick="go('overview')"><i class="ti ti-layout-dashboard"></i><span id="nav-overview">Overview</span></button>
+    <button class="sb-btn" data-p="units" onclick="go('units')"><i class="ti ti-plant-2"></i><span id="nav-units">My Units</span></button>
+    <button class="sb-btn" data-p="cameras" onclick="go('cameras')"><i class="ti ti-video"></i><span id="nav-cameras">Live Cameras</span><div class="sb-badge">6</div></button>
+  </div>
+  <div class="sb-sec" id="sb-s2" style="margin-top:8px;">Analytics</div>
+  <div class="sb-nav">
+    <button class="sb-btn" data-p="dashboard" onclick="go('dashboard')"><i class="ti ti-chart-bar"></i><span id="nav-dashboard">Dashboard</span></button>
+    <button class="sb-btn" data-p="wallet" onclick="go('wallet')"><i class="ti ti-wallet"></i><span id="nav-wallet">Wallet</span></button>
+  </div>
+  <div class="sb-sec" id="sb-s3" style="margin-top:8px;">Explore</div>
+  <div class="sb-nav">
+    <button class="sb-btn" data-p="marketplace" onclick="go('marketplace')"><i class="ti ti-shopping-bag"></i><span id="nav-marketplace">Marketplace</span></button>
+    <button class="sb-btn" data-p="profile" onclick="go('profile')"><i class="ti ti-settings"></i><span id="nav-profile">Settings</span></button>
+  </div>
+  <div class="sb-bottom">
+    <div class="sb-profile" onclick="go('profile')">
+      <div class="sb-av">AK</div>
+      <div><div class="sb-pname">Ahmed Khalid</div><div class="sb-prole" id="sb-role">Verified Investor</div></div>
+      <i class="ti ti-chevron-right" style="color:var(--text3);font-size:14px;margin-left:auto;"></i>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div id="main">
+  <!-- Mobile bar -->
+  <div id="mob-bar">
+    <button class="mob-menu" onclick="openSb()"><i class="ti ti-menu-2"></i></button>
+    <div class="mob-logo">Agri<span>Cloud</span></div>
+    <div class="lang-sw"><button class="lang-opt on" id="m-en" onclick="setLang('en')">EN</button><button class="lang-opt" id="m-ar" onclick="setLang('ar')">عر</button></div>
+  </div>
+  <!-- Top bar desktop -->
+  <div id="topbar">
+    <div><div class="tb-title" id="tb-title">Overview</div><div class="tb-sub" id="tb-sub">Spring 2026 · All systems active</div></div>
+    <div class="tb-right">
+      <div class="lang-sw"><button class="lang-opt on" id="d-en" onclick="setLang('en')">EN</button><button class="lang-opt" id="d-ar" onclick="setLang('ar')">عر</button></div>
+      <div class="tb-icon-btn"><i class="ti ti-bell"></i><div class="notif-dot"></div></div>
+      <div class="tb-icon-btn" onclick="go('profile')"><i class="ti ti-user"></i></div>
+    </div>
+  </div>
+
+  <div id="content">
+
+    <!-- ════ OVERVIEW ════ -->
+    <div class="page on" id="page-overview">
+      <div class="port-hero">
+        <div class="port-top">
+          <div><div class="port-greet" id="port-greet">Good evening,</div><div class="port-name">Ahmed Khalid</div></div>
+          <div class="port-status"><div class="blink-dot"></div><span id="txt-allactive">All systems active</span></div>
+        </div>
+        <div class="port-stats">
+          <div class="ps"><div class="ps-val">EGP 47.2K</div><div class="ps-lbl" id="txt-deployed">Total Deployed</div><div class="ps-chg up">+12% this season</div></div>
+          <div class="ps"><div class="ps-val">3</div><div class="ps-lbl" id="txt-aunits">Active Units</div><div class="ps-chg neu">+1 since Jan</div></div>
+          <div class="ps"><div class="ps-val">EGP 8.3K</div><div class="ps-lbl" id="txt-walbal">Wallet Balance</div><div class="ps-chg up">Ready to deploy</div></div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-hd"><div class="sec-title" id="txt-myunits">Your Agricultural Units</div><button class="sec-link" onclick="go('units')"><span id="txt-seeall">See all</span><i class="ti ti-arrow-right" style="font-size:11px;"></i></button></div>
+        <div class="g3" id="ov-cards"></div>
+      </div>
+      <div class="g2">
+        <div class="card sec"><div class="card-title" id="txt-recentact">Recent Activity</div><div id="ov-act"></div></div>
+        <div class="card"><div class="card-title" id="txt-portrisks">Portfolio Risks</div><div id="ov-risks"></div><div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);font-size:11px;color:var(--text3);line-height:1.6;" id="txt-risknote">Market price is primary exposure. Mitigated by company-managed sale option.</div></div>
+      </div>
+    </div>
+
+    <!-- ════ UNITS ════ -->
+    <div class="page" id="page-units">
+      <div class="pg-hd"><div class="pg-h1" id="txt-unitstitle">My Units</div><div class="pg-sub" id="txt-unitssub">Full lifecycle view of your active agricultural units</div></div>
+      <div class="pills" id="unit-pills"></div>
+      <div id="unit-area"></div>
+    </div>
+
+    <!-- ════ CAMERAS ════ -->
+    <div class="page" id="page-cameras">
+      <div class="pg-hd"><div class="pg-h1" id="txt-camtitle">Live Cameras</div><div class="pg-sub" id="txt-camsub">Real-time feeds across all your units</div></div>
+      <div class="pills" id="cam-pills"></div>
+      <div class="cam-hero">
+        <div class="cam-main">
+          <canvas id="main-cam" style="display:block;width:100%;height:100%;"></canvas>
+          <div class="cam-hud-tl">
+            <div class="cam-live-badge"><div class="live-dot"></div><span style="font-size:9px;font-weight:700;color:#ff8888;">LIVE</span></div>
+            <div class="cam-lbl" id="cam-lbl">CAM 1</div>
+          </div>
+          <div class="cam-ctrls">
+            <button class="cam-ctrl"><i class="ti ti-zoom-in"></i></button>
+            <button class="cam-ctrl"><i class="ti ti-maximize"></i></button>
+            <button class="cam-ctrl"><i class="ti ti-download"></i></button>
+          </div>
+        </div>
+        <div class="cam-sensors" id="cam-sensors"></div>
+      </div>
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--text3);margin-bottom:8px;" id="txt-selcam">Select Camera</div>
+      <div class="cam-thumbs" id="cam-thumbs"></div>
+    </div>
+
+    <!-- ════ DASHBOARD ════ -->
+    <div class="page" id="page-dashboard">
+      <div class="pg-hd"><div class="pg-h1" id="txt-dashtitle">Full Dashboard</div><div class="pg-sub" id="txt-dashsub">Aggregated performance across all active units</div></div>
+      <div class="kpi-row" id="kpi-row"></div>
+      <div class="g-dash">
+        <div>
+          <div class="card sec">
+            <div class="card-title" id="txt-riskradar">Risk Radar</div>
+            <div id="dash-risks"></div>
+            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--border);">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;">
+                <div style="font-size:11px;color:var(--text3);" id="txt-overallrisk">Overall portfolio risk</div>
+                <div class="badge badge-gold">Medium</div>
+              </div>
+              <div style="height:4px;background:var(--bg4);border-radius:2px;overflow:hidden;"><div style="width:42%;height:100%;background:var(--gold);border-radius:2px;"></div></div>
+              <div style="font-size:11px;color:var(--text3);margin-top:6px;line-height:1.55;" id="txt-riskdesc">Market price is primary exposure. Mitigated by company-managed sale option at harvest.</div>
+            </div>
+          </div>
+          <div class="card sec"><div class="card-title" id="txt-opscosts">Operational Costs</div><div id="dash-costs"></div></div>
+        </div>
+        <div>
+          <div class="card sec">
+            <div class="card-title" id="txt-yieldperf">Yield vs Benchmark</div>
+            <div class="chart-wrap"><canvas id="yield-chart"></canvas></div>
+            <div style="display:flex;gap:12px;margin-top:10px;">
+              <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text3);"><div style="width:10px;height:2px;background:var(--green3);border-radius:1px;"></div><span id="txt-actual">Actual</span></div>
+              <div style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text3);"><div style="width:10px;border-top:2px dashed var(--gold);"></div><span id="txt-benchmark">Benchmark</span></div>
+            </div>
+          </div>
+          <div class="card"><div class="card-title" id="txt-actlog">Activity Log</div><div id="dash-act"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════ WALLET ════ -->
+    <div class="page" id="page-wallet">
+      <div class="pg-hd"><div class="pg-h1" id="txt-wallettitle">Wallet</div><div class="pg-sub" id="txt-walletsub">Your dedicated agricultural operational wallet</div></div>
+      <div class="w-hero">
+        <div class="w-label" id="txt-totbal">Total Balance</div>
+        <div class="w-amount">EGP 8,340</div>
+        <div class="w-sub" id="txt-walready">Available for operational use</div>
+        <div class="w-actions">
+          <button class="w-btn w-prim"><i class="ti ti-plus"></i><span id="txt-deposit">Deposit</span></button>
+          <button class="w-btn w-ghost"><i class="ti ti-arrow-up"></i><span id="txt-withdraw">Withdraw</span></button>
+          <button class="w-btn w-ghost"><i class="ti ti-arrows-exchange"></i><span id="txt-transfer">Transfer</span></button>
+        </div>
+      </div>
+      <div class="g3" style="margin-bottom:16px;">
+        <div class="card-sm" style="text-align:center;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:4px;" id="txt-walalloc">Allocated</div><div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);">EGP 5.2K</div><div style="font-size:10px;color:var(--text3);margin-top:2px;" id="txt-across3">Across 3 units</div></div>
+        <div class="card-sm" style="text-align:center;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:4px;">Spent</div><div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--red);">EGP 2.4K</div><div style="font-size:10px;color:var(--gold);margin-top:2px;">+12% vs estimate</div></div>
+        <div class="card-sm" style="text-align:center;"><div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--text3);margin-bottom:4px;" id="txt-free">Free</div><div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--green);">EGP 3.1K</div><div style="font-size:10px;color:var(--green);margin-top:2px;" id="txt-unalloc">Unallocated</div></div>
+      </div>
+      <div class="card sec"><div class="card-title" id="txt-unitwallets">Unit Wallets</div><div id="unit-wallets"></div></div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+          <div class="card-title" style="margin:0;" id="txt-txhist">Transaction History</div>
+          <button class="btn btn-ghost" style="padding:5px 12px;"><i class="ti ti-download" style="font-size:12px;"></i><span id="txt-export">Export</span></button>
+        </div>
+        <div id="tx-list"></div>
+      </div>
+    </div>
+
+    <!-- ════ MARKETPLACE ════ -->
+    <div class="page" id="page-marketplace">
+      <div class="pg-hd"><div class="pg-h1" id="txt-mktitle">Available Units</div><div class="pg-sub" id="txt-mksub">Browse and subscribe to agricultural production units</div></div>
+      <div class="g3" id="mk-grid" style="margin-bottom:20px;"></div>
+      <div class="card"><div class="card-title" id="txt-howtitle">How It Works</div><div class="g4" id="how-grid" style="margin-top:4px;"></div></div>
+    </div>
+
+    <!-- ════ PROFILE ════ -->
+    <div class="page" id="page-profile">
+      <div class="pg-hd"><div class="pg-h1" id="txt-proftitle">Settings</div></div>
+      <div class="card" style="margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:54px;height:54px;border-radius:12px;background:var(--green4);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;color:var(--green);">AK</div>
+          <div>
+            <div style="font-family:'DM Serif Display',serif;font-size:20px;color:var(--text);">Ahmed Khalid</div>
+            <div style="font-size:12px;color:var(--text3);margin-top:2px;">ahmed.khalid@email.com</div>
+            <div class="badge badge-green" style="margin-top:6px;"><i class="ti ti-shield-check" style="font-size:10px;"></i><span id="txt-kyc">KYC Verified</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="card" style="padding:4px 20px;margin-bottom:12px;">
+        <div class="prof-row"><div class="prof-ico"><i class="ti ti-user" style="color:var(--text2);"></i></div><div class="prof-lbl" id="txt-editprof">Edit Profile</div><i class="ti ti-chevron-right" style="color:var(--text3);font-size:14px;"></i></div>
+        <div class="prof-row"><div class="prof-ico"><i class="ti ti-shield" style="color:var(--text2);"></i></div><div class="prof-lbl" id="txt-docs">My Documents</div><div class="badge badge-green" style="margin-left:auto;margin-right:8px;" id="txt-verified">Verified</div><i class="ti ti-chevron-right" style="color:var(--text3);font-size:14px;"></i></div>
+        <div class="prof-row">
+          <div class="prof-ico"><i class="ti ti-language" style="color:var(--text2);"></i></div>
+          <div class="prof-lbl" id="txt-lang">Language</div>
+          <div class="lang-sw" style="background:var(--bg3);">
+            <button class="lang-opt on" id="p-en" onclick="setLang('en')">EN</button>
+            <button class="lang-opt" id="p-ar" onclick="setLang('ar')">عر</button>
+          </div>
+        </div>
+        <div class="prof-row"><div class="prof-ico"><i class="ti ti-bell" style="color:var(--text2);"></i></div><div class="prof-lbl" id="txt-notifs">Notifications</div><div class="prof-val" id="txt-on">On</div><i class="ti ti-chevron-right" style="color:var(--text3);font-size:14px;margin-left:auto;"></i></div>
+        <div class="prof-row"><div class="prof-ico"><i class="ti ti-lock" style="color:var(--text2);"></i></div><div class="prof-lbl" id="txt-security">Security</div><i class="ti ti-chevron-right" style="color:var(--text3);font-size:14px;"></i></div>
+      </div>
+      <div class="card" style="padding:4px 20px;margin-bottom:12px;">
+        <div class="prof-row"><div class="prof-ico"><i class="ti ti-help" style="color:var(--text2);"></i></div><div class="prof-lbl" id="txt-help">Help Center</div><i class="ti ti-chevron-right" style="color:var(--text3);font-size:14px;"></i></div>
+        <div class="prof-row"><div class="prof-ico"><i class="ti ti-message" style="color:var(--text2);"></i></div><div class="prof-lbl" id="txt-support">Contact Support</div><i class="ti ti-chevron-right" style="color:var(--text3);font-size:14px;"></i></div>
+        <div class="prof-row"><div class="prof-ico"><i class="ti ti-file-text" style="color:var(--text2);"></i></div><div class="prof-lbl" id="txt-terms">Terms of Service</div><i class="ti ti-chevron-right" style="color:var(--text3);font-size:14px;"></i></div>
+      </div>
+      <div class="card" style="padding:4px 20px;">
+        <div class="prof-row"><div class="prof-ico" style="background:rgba(248,113,113,.1);border-color:rgba(248,113,113,.15);"><i class="ti ti-logout" style="color:var(--red);"></i></div><div class="prof-lbl" style="color:var(--red);" id="txt-signout">Sign Out</div></div>
+      </div>
+    </div>
+
+  </div><!-- /content -->
+</div><!-- /main -->
+</div><!-- /shell -->
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+// ═══════════════ DATA ═══════════════
+var L='en';
+var T={
+  en:{overview:'Overview',units:'My Units',cameras:'Live Cameras',dashboard:'Dashboard',wallet:'Wallet',marketplace:'Marketplace',profile:'Settings',allactive:'All systems active',deployed:'Total Deployed',aunits:'Active Units',walbal:'Wallet Balance',myunits:'Your Agricultural Units',seeall:'See all',recentact:'Recent Activity',portrisks:'Portfolio Risks',risknote:'Market price is primary exposure. Mitigated by company-managed sale option.',unitstitle:'My Units',unitssub:'Full lifecycle view of your active agricultural units',camtitle:'Live Cameras',camsub:'Real-time feeds across all your units',selcam:'Select Camera',dashtitle:'Full Dashboard',dashsub:'Aggregated performance across all active units',riskradar:'Risk Radar',overallrisk:'Overall portfolio risk',riskdesc:'Market price is primary exposure. Mitigated by company-managed sale option at harvest.',opscosts:'Operational Costs',yieldperf:'Yield vs Benchmark',actual:'Actual',benchmark:'Benchmark',actlog:'Activity Log',wallettitle:'Wallet',walletsub:'Your dedicated agricultural operational wallet',totbal:'Total Balance',walready:'Available for operational use',deposit:'Deposit',withdraw:'Withdraw',transfer:'Transfer',walalloc:'Allocated',across3:'Across 3 units',free:'Free',unalloc:'Unallocated',unitwallets:'Unit Wallets',txhist:'Transaction History',export:'Export',mktitle:'Available Units',mksub:'Browse and subscribe to agricultural production units',howtitle:'How It Works',proftitle:'Settings',kyc:'KYC Verified',editprof:'Edit Profile',docs:'My Documents',verified:'Verified',lang:'Language',notifs:'Notifications',on:'On',security:'Security',help:'Help Center',support:'Contact Support',terms:'Terms of Service',signout:'Sign Out',morning:'Good morning,',afternoon:'Good afternoon,',evening:'Good evening,',lifecycle:'Unit Lifecycle',complete:'complete',currstage:'Current Stage',riskprof:'Risk Profile',opscostsh:'Operational Costs',opencams:'Open Live Cameras',available:'Available',limited:'Limited',soldout:'Sold Out',subscribe:'Subscribe Now',low:'Low',med:'Med',high:'High',sbRole:'Verified Investor',s1:'Portfolio',s2:'Analytics',s3:'Explore',tbsub:'Spring 2026 · All systems active'},
+  ar:{overview:'نظرة عامة',units:'وحداتي',cameras:'الكاميرات',dashboard:'لوحة التحكم',wallet:'المحفظة',marketplace:'السوق',profile:'الإعدادات',allactive:'جميع الأنظمة نشطة',deployed:'إجمالي المستثمر',aunits:'وحدات نشطة',walbal:'رصيد المحفظة',myunits:'وحداتك الزراعية',seeall:'عرض الكل',recentact:'النشاط الأخير',portrisks:'مخاطر المحفظة',risknote:'تقلبات الأسعار هي المخاطرة الرئيسية. يخففها خيار البيع المُدار.',unitstitle:'وحداتي',unitssub:'عرض دورة الحياة الكاملة لوحداتك الزراعية النشطة',camtitle:'الكاميرات المباشرة',camsub:'بث مباشر عبر جميع وحداتك',selcam:'اختر الكاميرا',dashtitle:'لوحة التحكم الكاملة',dashsub:'الأداء المجمع عبر جميع الوحدات النشطة',riskradar:'رادار المخاطر',overallrisk:'إجمالي مخاطر المحفظة',riskdesc:'تقلبات الأسعار هي المخاطرة الرئيسية. يخففها خيار البيع المُدار عند الحصاد.',opscosts:'التكاليف التشغيلية',yieldperf:'الإنتاج مقابل المعيار',actual:'الفعلي',benchmark:'المعيار',actlog:'سجل النشاط',wallettitle:'المحفظة',walletsub:'محفظتك الزراعية التشغيلية المخصصة',totbal:'الرصيد الإجمالي',walready:'متاح للاستخدام التشغيلي',deposit:'إيداع',withdraw:'سحب',transfer:'تحويل',walalloc:'مخصص',across3:'عبر 3 وحدات',free:'حر',unalloc:'غير مخصص',unitwallets:'محافظ الوحدات',txhist:'سجل المعاملات',export:'تصدير',mktitle:'الوحدات المتاحة',mksub:'تصفح وحدات الإنتاج الزراعي واشترك',howtitle:'كيف يعمل النظام',proftitle:'الإعدادات',kyc:'تم التحقق من الهوية',editprof:'تعديل الملف',docs:'مستنداتي',verified:'موثق',lang:'اللغة',notifs:'الإشعارات',on:'مفعّل',security:'الأمان',help:'مركز المساعدة',support:'تواصل مع الدعم',terms:'شروط الخدمة',signout:'تسجيل الخروج',morning:'صباح الخير،',afternoon:'مساء الخير،',evening:'مساء الخير،',lifecycle:'دورة حياة الوحدة',complete:'مكتمل',currstage:'المرحلة الحالية',riskprof:'ملف المخاطر',opscostsh:'التكاليف التشغيلية',opencams:'فتح الكاميرات',available:'متاح',limited:'محدود',soldout:'نفد',subscribe:'اشترك الآن',low:'منخفض',med:'متوسط',high:'مرتفع',sbRole:'مستثمر موثق',s1:'المحفظة',s2:'التحليل',s3:'استكشف',tbsub:'ربيع 2026 · جميع الأنظمة نشطة'}
+};
+function t(k){return T[L][k]||k;}
+
+var UNITS=[
+  {id:0,type:'open_land',emoji:'🌾',bgc:'bg-land',pct:55,pfill:'pf-green',cost:'EGP 12,000',
+   names:{en:'Open Land – 5 Feddan (Corn)',ar:'أرض مفتوحة – 5 فدان (ذرة)'},
+   stage:{en:'Growing Phase',ar:'مرحلة النمو'},
+   cycle:{en:'Day 47 of 85',ar:'اليوم 47 من 85'},
+   stages:[
+     {icon:'ti-tool',s:'done',names:{en:'Land Preparation',ar:'تحضير الأرض'},date:'Mar 1–7',desc:{en:'Soil tilling, baseline fertilizer applied, drip irrigation installed and pressure-tested.',ar:'حرث التربة، تطبيق الأسمدة الأساسية، تركيب الري بالتنقيط واختبار الضغط.'},tasks:[{l:{en:'Tilling complete',ar:'الحرث مكتمل'},s:'done'},{l:{en:'Baseline fertilizer',ar:'السماد الأساسي'},s:'done'},{l:{en:'Drip lines installed',ar:'خطوط التنقيط'},s:'done'}]},
+     {icon:'ti-seedling',s:'done',names:{en:'Planting',ar:'الزراعة'},date:'Mar 8–18',desc:{en:'Seeds sown across all 5 Feddan. 94% germination rate confirmed by Day 12.',ar:'البذور مزروعة على كامل 5 فدادين. 94% نسبة إنبات تأكدت في اليوم 12.'},tasks:[{l:{en:'Seeds sown',ar:'البذور مزروعة'},s:'done'},{l:{en:'Germination confirmed',ar:'تأكيد الإنبات'},s:'done'},{l:{en:'Gap-fill seeding',ar:'ملء الفجوات'},s:'done'}]},
+     {icon:'ti-plant',s:'active',names:{en:'Growing Phase',ar:'مرحلة النمو'},date:'Mar 19 – ongoing',desc:{en:'Active vegetative growth. Drip irrigation every 48h. Weekly fertilizer on schedule. Pest inspection in progress.',ar:'نمو نباتي نشط. الري بالتنقيط كل 48 ساعة. الأسمدة الأسبوعية على الجدول. فحص الآفات جارٍ.'},tasks:[{l:{en:'Irrigation active',ar:'الري نشط'},s:'done'},{l:{en:'Week 6 fertilizer applied',ar:'سماد الأسبوع 6'},s:'done'},{l:{en:'Pest inspection #3',ar:'فحص الآفات #3'},s:'wip'},{l:{en:'Week 8 fertilizer',ar:'سماد الأسبوع 8'},s:'pend'}]},
+     {icon:'ti-chart-line',s:'future',names:{en:'Pre-Harvest',ar:'ما قبل الحصاد'},date:'~Jun 10',desc:{en:'Final irrigation reduction, crop quality assessment, logistics coordination.',ar:'تخفيض الري النهائي، تقييم جودة المحصول، تنسيق اللوجستيات.'},tasks:[]},
+     {icon:'ti-cut',s:'future',names:{en:'Harvest',ar:'الحصاد'},date:'~Jun 24',desc:{en:'Mechanical and manual harvest, weighing, quality grading.',ar:'الحصاد الآلي واليدوي، الوزن، تصنيف الجودة.'},tasks:[]},
+     {icon:'ti-package',s:'future',names:{en:'Output & Settlement',ar:'الإنتاج والتسوية'},date:'Late Jun',desc:{en:'Physical delivery or company-managed sale. Proceeds credited to wallet.',ar:'تسليم مادي أو بيع مُدار. يُضاف العائد للمحفظة.'},tasks:[]}
+   ],
+   risks:[{l:{en:'Market price',ar:'سعر السوق'},lv:'high',sc:75},{l:{en:'Yield variation',ar:'تباين الإنتاج'},lv:'med',sc:45},{l:{en:'Pest & disease',ar:'الآفات'},lv:'med',sc:35},{l:{en:'Water supply',ar:'المياه'},lv:'low',sc:18}],
+   costs:[{l:{en:'Seeds',ar:'البذور'},a:820,p:78,c:'#4ADE80'},{l:{en:'Fertilizers',ar:'الأسمدة'},a:650,p:62,c:'#F59E0B'},{l:{en:'Labor',ar:'العمالة'},a:520,p:50,c:'#60A5FA'},{l:{en:'Irrigation',ar:'الري'},a:200,p:22,c:'#A78BFA'}],
+   cams:[{l:{en:'Field Zone A',ar:'منطقة الحقل أ'},s:{temp:'28°C',hum:'52%',soil:'74%',irr:'4h ago'}},{l:{en:'Irrigation Line',ar:'خط الري'},s:{}},{l:{en:'East Field',ar:'الحقل الشرقي'},s:{}},{l:{en:'Drone View',ar:'منظور الطائرة'},s:{}},{l:{en:'West Field',ar:'الحقل الغربي'},s:{}},{l:{en:'Storage',ar:'التخزين'},s:{}}]},
+  {id:1,type:'greenhouse',emoji:'🍅',bgc:'bg-green',pct:69,pfill:'pf-green',cost:'EGP 4,800',
+   names:{en:'Greenhouse #7 – Tomatoes',ar:'صوبة زجاجية #7 – طماطم'},
+   stage:{en:'Fruiting',ar:'الإثمار'},
+   cycle:{en:'Day 61 of 88',ar:'اليوم 61 من 88'},
+   stages:[
+     {icon:'ti-tool',s:'done',names:{en:'Setup',ar:'الإعداد'},date:'Feb 10–14',desc:{en:'Deep cleaning, substrate placed, automated drip irrigation tested to spec.',ar:'تنظيف عميق، الركيزة وضعت، الري الآلي اختُبر.'},tasks:[{l:{en:'Cleaning complete',ar:'التنظيف'},s:'done'},{l:{en:'Substrate placed',ar:'الركيزة'},s:'done'},{l:{en:'Drip tested',ar:'اختبار الري'},s:'done'}]},
+     {icon:'ti-seedling',s:'done',names:{en:'Transplanting',ar:'الشتل'},date:'Feb 15–22',desc:{en:'320 tomato seedlings transplanted. All 320 survived initial phase.',ar:'320 شتلة طماطم تم زرعها. جميعها نجت.'},tasks:[{l:{en:'320 seedlings planted',ar:'320 شتلة'},s:'done'}]},
+     {icon:'ti-flower',s:'done',names:{en:'Flowering',ar:'الإزهار'},date:'Mar 20 – Apr 4',desc:{en:'94% flower-set rate achieved — above target.',ar:'94% نسبة إزهار — فوق الهدف.'},tasks:[{l:{en:'94% flower set ✓',ar:'94% إزهار ✓'},s:'done'}]},
+     {icon:'ti-plant',s:'active',names:{en:'Fruiting',ar:'الإثمار'},date:'Apr 5 – ongoing',desc:{en:'Fruits developing well. Nutrients calibrated weekly. No pest activity detected.',ar:'الثمار تتطور جيداً. الغذاء معاير أسبوعياً. لم يُرصد نشاط آفات.'},tasks:[{l:{en:'Nutrient solution adjusted',ar:'ضبط الغذاء'},s:'done'},{l:{en:'Screen cleaning done',ar:'تنظيف الشبك'},s:'done'},{l:{en:'Week 8 assessment',ar:'تقييم الأسبوع 8'},s:'wip'},{l:{en:'Final irrigation plan',ar:'خطة الري النهائية'},s:'pend'}]},
+     {icon:'ti-cut',s:'future',names:{en:'Harvest',ar:'الحصاد'},date:'~May 30',desc:{en:'Progressive harvest 7–10 days. Expected: 4,800 kg.',ar:'حصاد تدريجي 7-10 أيام. المتوقع: 4,800 كيلو.'},tasks:[]},
+     {icon:'ti-package',s:'future',names:{en:'Output',ar:'المنتج'},date:'Jun 1',desc:{en:'Delivery or managed sale.',ar:'تسليم أو بيع مُدار.'},tasks:[]}
+   ],
+   risks:[{l:{en:'Pest & disease',ar:'الآفات'},lv:'med',sc:40},{l:{en:'Yield variation',ar:'الإنتاج'},lv:'med',sc:35},{l:{en:'Climate failure',ar:'المناخ'},lv:'low',sc:20},{l:{en:'Market price',ar:'السعر'},lv:'med',sc:50}],
+   costs:[{l:{en:'Seedlings',ar:'الشتلات'},a:480,p:72,c:'#4ADE80'},{l:{en:'Nutrients',ar:'المغذيات'},a:380,p:58,c:'#F59E0B'},{l:{en:'Labor',ar:'العمالة'},a:290,p:44,c:'#60A5FA'},{l:{en:'Energy',ar:'الطاقة'},a:160,p:24,c:'#A78BFA'}],
+   cams:[{l:{en:'GH Interior',ar:'داخل الصوبة'},s:{temp:'24°C',hum:'78%',soil:'85%',irr:'6h ago'}},{l:{en:'Upper Beds',ar:'السراير العلوية'},s:{}},{l:{en:'Climate Zone',ar:'منطقة المناخ'},s:{}},{l:{en:'Entry Gate',ar:'بوابة الدخول'},s:{}},{l:{en:'Root Zone',ar:'منطقة الجذور'},s:{}},{l:{en:'Entrance',ar:'المدخل'},s:{}}]},
+  {id:2,type:'cheeps',emoji:'🐑',bgc:'bg-sheep',pct:47,pfill:'pf-gold',cost:'EGP 30,400',
+   names:{en:'Cheeps Unit C-04',ar:'وحدة الخراف C-04'},
+   stage:{en:'Active Growth (Year 2)',ar:'النمو النشط (السنة 2)'},
+   cycle:{en:'Month 17 of 36',ar:'الشهر 17 من 36'},
+   stages:[
+     {icon:'ti-sheep',s:'done',names:{en:'Acquisition',ar:'الاستحواذ'},date:'Jan 2024',desc:{en:'58 female cheeps sourced, quarantined, and health-certified.',ar:'58 خروف أنثى من موردين معتمدين، حجر صحي وتصريح صحي.'},tasks:[{l:{en:'58 cheeps sourced',ar:'58 خروف'},s:'done'},{l:{en:'Vet clearance',ar:'التصريح البيطري'},s:'done'},{l:{en:'Tagged & registered',ar:'الوسم والتسجيل'},s:'done'}]},
+     {icon:'ti-home',s:'done',names:{en:'Integration',ar:'التكيف'},date:'Jan–Mar 2024',desc:{en:'30-day quarantine. Full herd integration achieved.',ar:'30 يوماً حجر صحي. دمج القطيع الكامل.'},tasks:[{l:{en:'Quarantine complete',ar:'الحجر الصحي'},s:'done'},{l:{en:'Herd integrated',ar:'دمج القطيع'},s:'done'}]},
+     {icon:'ti-arrows-exchange',s:'done',names:{en:'First Breeding',ar:'التكاثر الأول'},date:'Apr–Dec 2024',desc:{en:'Cycle 1: 12 births. Cycle 2: 8 births. All lambs healthy.',ar:'الدورة 1: 12 ولادة. الدورة 2: 8 ولادات. جميع الحملان بصحة جيدة.'},tasks:[{l:{en:'Cycle 1: 12 births',ar:'12 ولادة'},s:'done'},{l:{en:'Cycle 2: 8 births',ar:'8 ولادات'},s:'done'}]},
+     {icon:'ti-trending-up',s:'active',names:{en:'Active Growth',ar:'النمو النشط'},date:'Jan 2025 – ongoing',desc:{en:'Herd at 64 females. 6 births last 30 days. Monthly vet on schedule. Feed costs slightly above estimate.',ar:'القطيع 64 أنثى. 6 ولادات في 30 يوماً. البيطري الشهري على الجدول. تكاليف العلف أعلى قليلاً.'},tasks:[{l:{en:'Monthly vet done',ar:'البيطري الشهري'},s:'done'},{l:{en:'Feed optimised',ar:'تحسين التغذية'},s:'done'},{l:{en:'Breeding cycle 4',ar:'دورة التكاثر 4'},s:'wip'},{l:{en:'6-month audit',ar:'مراجعة 6 أشهر'},s:'pend'}]},
+     {icon:'ti-plant',s:'active',names:{en:'Year 2 Growth',ar:'نمو السنة 2'},date:'Jan 2026 – Dec 2026',desc:{en:'Target 80+ animals by end of Year 2. On track.',ar:'الهدف 80+ رأس بنهاية السنة 2. على المسار.'},tasks:[{l:{en:'Q1 audit done',ar:'مراجعة Q1'},s:'done'},{l:{en:'Expansion eval.',ar:'تقييم التوسع'},s:'wip'}]},
+     {icon:'ti-coins',s:'future',names:{en:'Exit / Hold',ar:'الخروج / الاستمرار'},date:'Jan 2027',desc:{en:'Physical delivery or company-managed sale with proceeds to wallet.',ar:'تسليم مادي أو بيع مُدار مع إضافة العائد للمحفظة.'},tasks:[]}
+   ],
+   risks:[{l:{en:'Disease outbreak',ar:'تفشي المرض'},lv:'med',sc:30},{l:{en:'Feed price',ar:'سعر العلف'},lv:'high',sc:65},{l:{en:'Fertility rate',ar:'الخصوبة'},lv:'med',sc:40},{l:{en:'Herd mortality',ar:'الوفيات'},lv:'low',sc:20}],
+   costs:[{l:{en:'Feed',ar:'العلف'},a:920,p:82,c:'#4ADE80'},{l:{en:'Labor',ar:'العمالة'},a:480,p:43,c:'#60A5FA'},{l:{en:'Veterinary',ar:'البيطري'},a:240,p:22,c:'#F59E0B'},{l:{en:'Utilities',ar:'المرافق'},a:120,p:11,c:'#A78BFA'}],
+   cams:[{l:{en:'Pen Overview',ar:'نظرة عامة'},s:{temp:'31°C',hum:'48%',irr:'12h ago'}},{l:{en:'Water Trough',ar:'حوض الماء'},s:{}},{l:{en:'Grazing Area',ar:'منطقة الرعي'},s:{}},{l:{en:'Storage',ar:'التخزين'},s:{}},{l:{en:'Night Pen',ar:'قلم الليل'},s:{}},{l:{en:'Perimeter',ar:'المحيط'},s:{}}]}
+];
+
+var ALL_RISKS=[{l:{en:'Market price',ar:'سعر السوق'},lv:'high',sc:75},{l:{en:'Yield variation',ar:'تباين الإنتاج'},lv:'med',sc:45},{l:{en:'Pest & disease',ar:'الآفات'},lv:'med',sc:35},{l:{en:'Feed price',ar:'سعر العلف'},lv:'high',sc:65},{l:{en:'Herd mortality',ar:'وفيات القطيع'},lv:'low',sc:20},{l:{en:'Water supply',ar:'المياه'},lv:'low',sc:18}];
+
+var ACTIVITY=[
+  {i:'ti-check',bg:'rgba(74,222,128,.1)',ic:'#4ADE80',t:{en:'Greenhouse #7 — pest inspection clear',ar:'الصوبة #7 — فحص آفات لا مشاكل'},s:{en:'320 plants inspected',ar:'320 نبتة تم فحصها'},tm:'2h ago'},
+  {i:'ti-heart-rate-monitor',bg:'rgba(96,165,250,.1)',ic:'#60A5FA',t:{en:'Cheeps C-04: 2 new births',ar:'الخراف C-04: ولادتان جديدتان'},s:{en:'Herd now 64 · All healthy',ar:'القطيع 64 رأس'},tm:'Yesterday'},
+  {i:'ti-droplet',bg:'rgba(96,165,250,.1)',ic:'#60A5FA',t:{en:'Drip irrigation completed — Corn',ar:'اكتمال دورة الري — الذرة'},s:{en:'580L · 18% below estimate',ar:'580 لتر · 18% أقل من التقدير'},tm:'2d ago'},
+  {i:'ti-alert-triangle',bg:'rgba(245,158,11,.1)',ic:'#F59E0B',t:{en:'Feed cost alert — above estimate',ar:'تنبيه تكلفة العلف — فوق التقدير'},s:{en:'EGP 80 over budget',ar:'80 جنيه فوق الميزانية'},tm:'3d ago'},
+  {i:'ti-file-report',bg:'rgba(96,165,250,.1)',ic:'#60A5FA',t:{en:'Monthly report ready — April 2026',ar:'التقرير الشهري — أبريل 2026'},s:{en:'All three units covered',ar:'جميع الوحدات الثلاث'},tm:'5d ago'}
+];
+
+var TXNS=[
+  {i:'ti-arrow-down-circle',bg:'rgba(74,222,128,.1)',ic:'#4ADE80',d:{en:'Wallet top-up',ar:'إيداع'},a:5000,pos:true,dt:'28 May 2026'},
+  {i:'ti-leaf',bg:'rgba(248,113,113,.1)',ic:'#F87171',d:{en:'Corn unit — fertilizer',ar:'وحدة الذرة — أسمدة'},a:-380,pos:false,dt:'26 May 2026'},
+  {i:'ti-home',bg:'rgba(96,165,250,.1)',ic:'#60A5FA',d:{en:'Greenhouse #7 — rent',ar:'الصوبة #7 — إيجار'},a:-4800,pos:false,dt:'15 May 2026'},
+  {i:'ti-leaf',bg:'rgba(248,113,113,.1)',ic:'#F87171',d:{en:'Cheeps C-04 — veterinary',ar:'الخراف C-04 — بيطري'},a:-240,pos:false,dt:'12 May 2026'},
+  {i:'ti-arrow-down-circle',bg:'rgba(74,222,128,.1)',ic:'#4ADE80',d:{en:'Wallet top-up',ar:'إيداع'},a:10000,pos:true,dt:'1 May 2026'},
+  {i:'ti-home',bg:'rgba(96,165,250,.1)',ic:'#60A5FA',d:{en:'Open Land — 5 Feddan rent',ar:'الأرض المفتوحة — إيجار'},a:-12000,pos:false,dt:'1 Mar 2026'}
+];
+
+var UWALLETS=[
+  {e:'🌾',n:{en:'Corn – 5 Feddan',ar:'ذرة – 5 فدان'},rem:860,pct:68,f:'pf-green'},
+  {e:'🍅',n:{en:'Greenhouse #7',ar:'الصوبة #7'},rem:600,pct:40,f:'pf-green'},
+  {e:'🐑',n:{en:'Cheeps C-04',ar:'الخراف C-04'},rem:980,pct:82,f:'pf-gold'}
+];
+
+var MK=[
+  {e:'🌾',bg:'linear-gradient(150deg,#0d2a0a,#1a4a12,#2a6a1a)',n:{en:'Open Land Crop Unit',ar:'وحدة الأرض المفتوحة'},d:{en:'Seasonal crop production on managed open-field land. 100% output ownership.',ar:'إنتاج موسمي على أرض مُدارة. ملكية 100% للمنتج.'},p:'EGP 2,400',u:{en:'/ Feddan / cycle',ar:'/ فدان / دورة'},av:'available',feats:[{en:'Drip irrigation',ar:'ري بالتنقيط'},{en:'Professional supervision',ar:'إشراف احترافي'},{en:'100% output ownership',ar:'ملكية 100%'},{en:'Delivery or managed sale',ar:'تسليم أو بيع مُدار'}]},
+  {e:'🍅',bg:'linear-gradient(150deg,#051a13,#0a3a25,#125a38)',n:{en:'Greenhouse Unit',ar:'وحدة الصوبة'},d:{en:'Controlled-environment production. Dedicated 8×40m greenhouse per customer.',ar:'إنتاج في بيئة محكومة. صوبة مخصصة 8×40م لكل عميل.'},p:'EGP 4,800',u:{en:'/ greenhouse / cycle',ar:'/ صوبة / دورة'},av:'limited',feats:[{en:'Automated climate control',ar:'تحكم مناخي آلي'},{en:'Dedicated unit',ar:'وحدة مخصصة'},{en:'Higher-value crops',ar:'محاصيل عالية القيمة'},{en:'Weekly health reports',ar:'تقارير أسبوعية'}]},
+  {e:'🐑',bg:'linear-gradient(150deg,#1a1005,#3a2510,#5a3a18)',n:{en:'Cheeps Unit',ar:'وحدة الخراف'},d:{en:'Long-term biological asset. Own all animals and every birth. Daily care managed.',ar:'أصل بيولوجي طويل الأمد. تمتلك جميع الحيوانات والمواليد.'},p:'EGP 8,500',u:{en:'/ unit setup',ar:'/ إعداد'},av:'available',feats:[{en:'50–70 female cheeps',ar:'50-70 خروف أنثى'},{en:'Daily professional care',ar:'رعاية يومية'},{en:'Monthly vet program',ar:'برنامج بيطري شهري'},{en:'All births belong to you',ar:'جميع المواليد ملكك'}]}
+];
+
+var HOW=[
+  {i:'ti-id-badge',t:{en:'Register & verify',ar:'التسجيل والتحقق'},d:{en:'Create account, complete KYC',ar:'أنشئ حساباً، أكمل التحقق'}},
+  {i:'ti-plant-2',t:{en:'Select your unit',ar:'اختر وحدتك'},d:{en:'Browse and subscribe to an MVU',ar:'تصفح واشترك في وحدة'}},
+  {i:'ti-wallet',t:{en:'Fund wallet',ar:'مول المحفظة'},d:{en:'Deposit into your operational wallet',ar:'أودع في محفظتك التشغيلية'}},
+  {i:'ti-chart-line',t:{en:'Track & harvest',ar:'تابع واحصد'},d:{en:'Monitor live, choose output delivery',ar:'تابع مباشرة، اختر طريقة الاستلام'}}
+];
+
+// ═══════════════ CAMERA ENGINE ═══════════════
+var CAM_CFG={open_land:{bg:'#0d1f08',fg:'#1a4a10',dot:'#3a8a28'},greenhouse:{bg:'#051810',fg:'#0a3a22',dot:'#1a7a44'},cheeps:{bg:'#150e04',fg:'#3a2010',dot:'#7a5020'}};
+var RAFS={};
+function startCam(id,type,idx){
+  var c=document.getElementById(id);
+  if(!c)return;
+  if(RAFS[id])cancelAnimationFrame(RAFS[id]);
+  var ctx=c.getContext('2d');
+  var cfg=CAM_CFG[type]||CAM_CFG.open_land;
+  var W=c.offsetWidth||320,H=c.offsetHeight||200;
+  c.width=W;c.height=H;
+  var fr=0;
+  var pts=Array.from({length:6},function(){return{x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.5,vy:(Math.random()-.5)*.5};});
+  function draw(){
+    ctx.fillStyle=cfg.bg;ctx.fillRect(0,0,W,H);
+    var rows=type==='cheeps'?2:3,cols=type==='open_land'?5:4;
+    ctx.fillStyle=cfg.fg;
+    for(var r=0;r<rows;r++)for(var cl=0;cl<cols;cl++){ctx.fillRect(cl*(W/cols)+2+Math.sin(fr*.015+cl+idx)*.3,r*(H/rows)+2,(W/cols)-4,(H/rows)-4);}
+    ctx.fillStyle='rgba(0,0,0,.18)';ctx.fillRect(0,H*.78,W,H*.22);
+    pts.forEach(function(p){p.x+=p.vx;p.y+=p.vy;if(p.x<0||p.x>W)p.vx*=-1;if(p.y<0||p.y>H)p.vy*=-1;ctx.beginPath();ctx.arc(p.x,p.y,1.5,0,Math.PI*2);ctx.fillStyle=cfg.dot;ctx.fill();});
+    ctx.fillStyle='rgba(0,255,0,.02)';ctx.fillRect(0,(fr*1.2)%(H+16)-8,W,2);
+    ctx.beginPath();ctx.arc(5,5,3,0,Math.PI*2);ctx.fillStyle='rgba(0,220,0,'+(0.5+Math.sin(fr*.1)*.4)+')';ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,.32)';ctx.font='bold '+(Math.max(8,W*.055))+'px monospace';
+    ctx.fillText(new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'}),W-W*.38,H-5);
+    fr++;RAFS[id]=requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+// ═══════════════ STATE ═══════════════
+var PAGE='overview',CUR_UNIT=0,CUR_CAM=0,CUR_CAM_UNIT=0;
+
+// ═══════════════ ROUTING ═══════════════
+function go(p){
+  document.querySelectorAll('.page').forEach(function(el){el.classList.remove('on');});
+  document.querySelectorAll('.sb-btn').forEach(function(el){el.classList.remove('on');});
+  document.getElementById('page-'+p).classList.add('on');
+  var btn=document.querySelector('.sb-btn[data-p="'+p+'"]');
+  if(btn)btn.classList.add('on');
+  PAGE=p;
+  var titles={overview:t('overview'),units:t('units'),cameras:t('camtitle'),dashboard:t('dashtitle'),wallet:t('wallettitle'),marketplace:t('mktitle'),profile:t('proftitle')};
+  var el=document.getElementById('tb-title');if(el)el.textContent=titles[p]||'';
+  if(p==='cameras'){renderCams();}
+  if(p==='dashboard'){renderDash();}
+  if(p==='marketplace'){renderMk();}
+  if(p==='wallet'){renderWallet();}
+  if(p==='units'){renderUnits();}
+  closeSb();
+}
+
+// ═══════════════ RENDERERS ═══════════════
+function renderAll(){
+  renderOvCards();
+  var oa=document.getElementById('ov-act');if(oa)oa.innerHTML=ACTIVITY.map(actHtml).join('');
+  var or=document.getElementById('ov-risks');if(or)or.innerHTML=ALL_RISKS.slice(0,4).map(riskHtml).join('');
+  renderTx();
+  renderWalletData();
+  renderMk();
+  renderDash();
+  applyTl();
+}
+
+function renderOvCards(){
+  var el=document.getElementById('ov-cards');if(!el)return;
+  el.innerHTML=UNITS.map(function(u){
+    return '<div class="unit-card" onclick="go(\'units\');CUR_UNIT='+u.id+';renderUnits();">'+
+      '<div class="uc-hero"><div class="uc-hero-bg '+u.bgc+'"></div>'+
+      '<div class="uc-camstrip" id="ov-cs-'+u.id+'"></div>'+
+      '<div class="uc-overlay"></div>'+
+      '<div class="uc-live"><div class="live-dot"></div><span style="font-size:8px;font-weight:700;color:#ff8888;">LIVE</span></div>'+
+      '<div class="uc-bottom"><div class="uc-type">'+u.type.replace('_',' ').toUpperCase()+'</div><div class="uc-name">'+u.names[L]+'</div></div></div>'+
+      '<div class="uc-body"><div class="uc-stage-row"><span class="uc-stage">'+u.stage[L]+'</span><span class="uc-pct">'+u.pct+'%</span></div>'+
+      '<div class="prog-track"><div class="prog-fill '+u.pfill+'" style="width:'+u.pct+'%;"></div></div>'+
+      '<div class="uc-meta"><div class="uc-cost">'+u.cost+'</div><div class="uc-cycle">'+u.cycle[L]+'</div></div></div></div>';
+  }).join('');
+  setTimeout(function(){
+    UNITS.forEach(function(u){
+      var strip=document.getElementById('ov-cs-'+u.id);
+      if(!strip)return;
+      strip.innerHTML='';
+      for(var i=0;i<3;i++){var cell=document.createElement('div');cell.className='uc-cam';var cv=document.createElement('canvas');cv.id='ocv-'+u.id+'-'+i;cv.style.cssText='width:100%;height:100%;display:block;';cell.appendChild(cv);strip.appendChild(cell);}
+      for(var i=0;i<3;i++)(function(idx){setTimeout(function(){startCam('ocv-'+u.id+'-'+idx,u.type,idx);},idx*30);})(i);
+    });
+  },80);
+}
+
+function renderUnits(){
+  var pills=document.getElementById('unit-pills');
+  if(pills)pills.innerHTML=UNITS.map(function(u,i){return '<button class="pill'+(i===CUR_UNIT?' on':'')+'" onclick="CUR_UNIT='+i+';renderUnits();">'+u.emoji+' '+u.names[L].split('–')[0].trim()+'</button>';}).join('');
+  var u=UNITS[CUR_UNIT];
+  var area=document.getElementById('unit-area');
+  if(!area)return;
+  var ai=u.stages.findIndex(function(s){return s.s==='active';});
+  if(ai<0)ai=2;
+
+  // 6-cam hero
+  var h='<div class="'+u.bgc+'" style="border-radius:16px;overflow:hidden;margin-bottom:14px;position:relative;">';
+  h+='<div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:1px;height:200px;" id="ud-grid">';
+  for(var i=0;i<6;i++)h+='<div style="background:#000;position:relative;overflow:hidden;"><canvas id="ud-cv-'+i+'" style="width:100%;height:100%;display:block;"></canvas><div style="position:absolute;bottom:3px;left:4px;font-size:7px;font-weight:700;color:rgba(255,255,255,.45);">C'+(i+1)+'</div><div style="position:absolute;top:3px;right:5px;"><div class="live-dot"></div></div></div>';
+  h+='</div>';
+  h+='<div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82) 0%,transparent 50%);pointer-events:none;"></div>';
+  h+='<div style="position:absolute;bottom:12px;left:14px;right:14px;z-index:2;">';
+  h+='<div class="badge badge-green" style="margin-bottom:6px;"><i class="ti ti-video" style="font-size:10px;"></i>6 cameras live</div>';
+  h+='<div style="font-family:\'DM Serif Display\',serif;font-size:19px;color:#fff;">'+u.names[L]+'</div>';
+  h+='<div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:2px;">'+t('currstage')+': '+u.stages[ai].names[L]+'</div></div>';
+  h+='<button onclick="go(\'cameras\');CUR_CAM_UNIT='+u.id+';renderCams();" style="position:absolute;top:10px;right:10px;z-index:3;background:rgba(0,0,0,.5);border:none;border-radius:6px;color:rgba(255,255,255,.8);font-size:11px;font-weight:600;padding:5px 10px;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:4px;"><i class="ti ti-maximize" style="font-size:12px;"></i>Full view</button>';
+  h+='</div>';
+
+  // Timeline
+  var tl='<div class="card" style="margin-bottom:14px;"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;"><div class="card-title" style="margin:0;">'+t('lifecycle')+'</div><span style="font-size:12px;font-weight:600;color:var(--green);">'+u.pct+'% '+t('complete')+'</span></div><div class="tl"><div class="tl-line"></div>';
+  u.stages.forEach(function(s){
+    var dc=s.s==='done'?'done':s.s==='active'?'active':'future';
+    var ic=s.s==='done'?'ti-check':s.s==='active'?'ti-clock-hour-3':s.icon;
+    var nc=s.s==='active'?' active':'';
+    tl+='<div class="tl-item"><div class="tl-dot '+dc+'"><i class="ti '+ic+'" style="font-size:12px;"></i></div><div class="tl-body"><div class="tl-name'+nc+'">'+s.names[L]+'</div><div class="tl-date">'+s.date+'</div>';
+    if(s.s!=='future'){tl+='<div class="tl-desc">'+s.desc[L]+'</div>';}
+    if(s.tasks&&s.tasks.length&&s.s!=='future'){tl+='<div class="tl-tasks">'+s.tasks.map(function(tk){var ti2=tk.s==='done'?'ti-check':tk.s==='wip'?'ti-clock':'ti-circle';return '<div class="tl-task '+tk.s+'"><i class="ti '+ti2+'" style="font-size:13px;flex-shrink:0;"></i>'+tk.l[L]+(tk.s==='wip'?'<span style="margin-left:auto;font-size:9px;background:rgba(245,158,11,.12);color:var(--gold);padding:1px 5px;border-radius:3px;">'+(L==='ar'?'جارٍ':'In progress')+'</span>':'')+'</div>';}).join('')+'</div>';}
+    tl+='</div></div>';
+  });
+  tl+='</div></div>';
+
+  // Risk + Costs
+  var rc='<div class="g2" style="margin-bottom:14px;">'+
+    '<div class="card"><div class="card-title">'+t('riskprof')+'</div>'+u.risks.map(riskHtml).join('')+'</div>'+
+    '<div class="card"><div class="card-title">'+t('opscostsh')+'</div>'+costHtml(u.costs)+'</div></div>';
+
+  area.innerHTML=h+tl+rc+'<button class="btn btn-green btn-full" onclick="go(\'cameras\');CUR_CAM_UNIT='+u.id+';renderCams();"><i class="ti ti-video"></i>'+t('opencams')+'</button>';
+  setTimeout(function(){for(var i=0;i<6;i++)(function(idx){setTimeout(function(){startCam('ud-cv-'+idx,u.type,idx);},idx*25);})(i);},80);
+}
+
+function renderCams(){
+  var u=UNITS[CUR_CAM_UNIT];
+  var cp=document.getElementById('cam-pills');
+  if(cp)cp.innerHTML=UNITS.map(function(un,i){return '<button class="pill'+(i===CUR_CAM_UNIT?' on':'')+'" onclick="CUR_CAM_UNIT='+i+';CUR_CAM=0;renderCams();">'+un.emoji+' '+un.names[L].split('–')[0].trim()+'</button>';}).join('');
+  var mc=document.getElementById('main-cam');
+  if(mc){mc.width=mc.offsetWidth||800;mc.height=mc.offsetHeight||450;startCam('main-cam',u.type,CUR_CAM);}
+  var lbl=document.getElementById('cam-lbl');if(lbl)lbl.textContent='CAM '+(CUR_CAM+1)+' — '+u.cams[CUR_CAM].l[L];
+  var ss=document.getElementById('cam-sensors');
+  if(ss){var s=u.cams[CUR_CAM].s;var chips='';
+    if(s.temp)chips+='<div class="sensor"><div class="sensor-lbl">'+(L==='ar'?'الحرارة':'Temp')+'</div><div class="sensor-val">'+s.temp+'</div></div>';
+    if(s.hum)chips+='<div class="sensor"><div class="sensor-lbl">'+(L==='ar'?'الرطوبة':'Humidity')+'</div><div class="sensor-val">'+s.hum+'</div></div>';
+    if(s.soil)chips+='<div class="sensor"><div class="sensor-lbl">'+(L==='ar'?'التربة':'Soil')+'</div><div class="sensor-val">'+s.soil+'</div></div>';
+    if(s.irr)chips+='<div class="sensor"><div class="sensor-lbl">'+(L==='ar'?'آخر ري':'Last Irr.')+'</div><div class="sensor-val">'+s.irr+'</div></div>';
+    ss.innerHTML=chips;}
+  var th=document.getElementById('cam-thumbs');
+  if(th){th.innerHTML='';u.cams.forEach(function(cm,i){var w=document.createElement('div');w.className='cam-thumb'+(i===CUR_CAM?' on':'');w.onclick=(function(idx){return function(){CUR_CAM=idx;renderCams();};})(i);var cv=document.createElement('canvas');cv.id='cth-'+i;cv.style.cssText='width:100%;height:100%;display:block;';var lb=document.createElement('div');lb.className='cam-thumb-lbl';lb.textContent='C'+(i+1);w.appendChild(cv);w.appendChild(lb);th.appendChild(w);});
+  setTimeout(function(){u.cams.forEach(function(_,i){startCam('cth-'+i,u.type,i);});},60);}
+}
+
+function renderDash(){
+  var KPI=[
+    {i:'ti-trending-up',ic:'#4ADE80',v:'4.2t',l:{en:'Est. Yield',ar:'الإنتاج المتوقع'},c:{v:'+8%',cls:'up'}},
+    {i:'ti-droplet',ic:'#60A5FA',v:'82%',l:{en:'Water Efficiency',ar:'كفاءة المياه'},c:{v:'Efficient',cls:'up'}},
+    {i:'ti-sheep',ic:'#F59E0B',v:'64',l:{en:'Herd Size',ar:'حجم القطيع'},c:{v:'+6 births',cls:'up'}},
+    {i:'ti-wallet',ic:'#4ADE80',v:'EGP 2.8K',l:{en:'Ops Spend',ar:'الإنفاق التشغيلي'},c:{v:'+12% vs est.',cls:'dn'}}
+  ];
+  var kr=document.getElementById('kpi-row');
+  if(kr)kr.innerHTML=KPI.map(function(k){return '<div class="kpi"><i class="ti '+k.i+'" style="color:'+k.ic+';font-size:18px;"></i><div class="kpi-val">'+k.v+'</div><div class="kpi-lbl">'+k.l[L]+'</div><div class="kpi-chg '+k.c.cls+'">'+k.c.v+'</div></div>';}).join('');
+  var dr=document.getElementById('dash-risks');if(dr)dr.innerHTML=ALL_RISKS.map(riskHtml).join('');
+  var dc=document.getElementById('dash-costs');if(dc)dc.innerHTML=costHtml(UNITS[0].costs);
+  var da=document.getElementById('dash-act');if(da)da.innerHTML=ACTIVITY.map(actHtml).join('');
+  setTimeout(renderChart,100);
+}
+
+function renderChart(){
+  var cv=document.getElementById('yield-chart');if(!cv)return;
+  if(cv._ch)cv._ch.destroy();
+  var D=[{w:'W1',a:.3,b:.4},{w:'W2',a:.7,b:.8},{w:'W3',a:1.1,b:1.2},{w:'W4',a:1.6,b:1.7},{w:'W5',a:2.2,b:2.3},{w:'W6',a:2.9,b:3.0},{w:'W7',a:3.6,b:3.7},{w:'W8',a:4.2,b:4.4}];
+  cv._ch=new Chart(cv,{type:'line',data:{labels:D.map(function(d){return d.w;}),datasets:[
+    {label:'Actual',data:D.map(function(d){return d.a;}),borderColor:'#4ADE80',backgroundColor:'rgba(74,222,128,.08)',fill:true,tension:.4,borderWidth:2,pointRadius:3,pointBackgroundColor:'#4ADE80'},
+    {label:'Bench',data:D.map(function(d){return d.b;}),borderColor:'#F59E0B',borderDash:[4,3],fill:false,tension:.4,borderWidth:1.5,pointRadius:0}
+  ]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.dataset.label+': '+c.raw+'t';}}}},scales:{x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#657564',font:{size:10}}},y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#657564',font:{size:10},callback:function(v){return v+'t';}}}}}});
+}
+
+function renderMk(){
+  var el=document.getElementById('mk-grid');
+  if(el)el.innerHTML=MK.map(function(m){
+    var avBadge=m.av==='available'?'badge-green':m.av==='limited'?'badge-gold':'badge-red';
+    var avText=t(m.av);
+    return '<div class="mk-card"><div class="mk-hero" style="background:'+m.bg+';"><div class="mk-hero-icon">'+m.e+'</div><div style="position:absolute;top:8px;right:8px;"><div class="badge '+avBadge+'">'+avText+'</div></div></div><div class="mk-body"><div class="mk-name">'+m.n[L]+'</div><div class="mk-desc">'+m.d[L]+'</div><div style="margin-bottom:10px;">'+m.feats.map(function(f){return '<div class="mk-feat"><i class="ti ti-check"></i>'+f[L]+'</div>';}).join('')+'</div><div style="display:flex;align-items:center;justify-content:space-between;"><div><div class="mk-price">'+m.p+'</div><div class="mk-unit">'+m.u[L]+'</div></div><button class="btn btn-green" style="padding:8px 14px;font-size:11px;">'+t('subscribe')+'</button></div></div></div>';
+  }).join('');
+  var hg=document.getElementById('how-grid');
+  if(hg)hg.innerHTML=HOW.map(function(h){return '<div style="text-align:center;padding:6px;"><div style="width:34px;height:34px;background:rgba(74,222,128,.1);border-radius:8px;display:flex;align-items:center;justify-content:center;margin:0 auto 8px;"><i class="ti '+h.i+'" style="color:var(--green);font-size:17px;"></i></div><div style="font-size:12px;font-weight:600;color:var(--text);margin-bottom:2px;">'+h.t[L]+'</div><div style="font-size:11px;color:var(--text3);line-height:1.4;">'+h.d[L]+'</div></div>';}).join('');
+}
+
+function renderWallet(){renderWalletData();}
+function renderWalletData(){
+  var uw=document.getElementById('unit-wallets');
+  if(uw)uw.innerHTML=UWALLETS.map(function(w){return '<div style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--border);"><div style="font-size:22px;">'+w.e+'</div><div style="flex:1;"><div style="font-size:13px;font-weight:500;color:var(--text);margin-bottom:4px;">'+w.n[L]+'</div><div class="prog-track"><div class="prog-fill '+w.f+'" style="width:'+w.pct+'%;"></div></div></div><div style="text-align:right;"><div style="font-size:14px;font-weight:700;color:var(--text);">EGP '+w.rem.toLocaleString()+'</div><div style="font-size:10px;color:var(--green);margin-top:2px;">'+w.pct+'% remaining</div></div></div>';}).join('');
+  var tx=document.getElementById('tx-list');
+  if(tx)tx.innerHTML=TXNS.map(function(x){return '<div class="tx-row"><div class="tx-ico" style="background:'+x.bg+';"><i class="ti '+x.i+'" style="color:'+x.ic+';"></i></div><div class="tx-body"><div class="tx-title">'+x.d[L]+'</div><div class="tx-date">'+x.dt+'</div></div><div class="'+(x.pos?'tx-pos':'tx-neg')+'">'+(x.pos?'+':'-')+'EGP '+Math.abs(x.a).toLocaleString()+'</div></div>';}).join('');
+}
+function renderTx(){renderWalletData();}
+
+// ═══════════════ HELPERS ═══════════════
+function riskHtml(r){
+  var cc={low:'#22C55E',med:'#F59E0B',high:'#EF4444'};
+  var tc={low:'rt-low',med:'rt-med',high:'rt-high'};
+  var tl={low:t('low'),med:t('med'),high:t('high')};
+  return '<div class="risk-row"><div class="risk-name">'+r.l[L]+'</div><div class="risk-track"><div class="risk-bar" style="width:'+r.sc+'%;background:'+cc[r.lv]+';"></div></div><div class="risk-tag '+tc[r.lv]+'">'+tl[r.lv]+'</div></div>';
+}
+function costHtml(costs){
+  var total=costs.reduce(function(s,c){return s+c.a;},0);
+  return costs.map(function(c){return '<div class="cost-row"><div class="cost-name">'+c.l[L]+'</div><div class="cost-track"><div class="cost-bar" style="width:'+c.p+'%;background:'+c.c+';"></div></div><div class="cost-val">EGP '+c.a+'</div></div>';}).join('')+'<div style="display:flex;justify-content:space-between;padding-top:8px;margin-top:4px;border-top:1px solid var(--border);"><span style="font-size:11px;color:var(--text3);">'+(L==='ar'?'الإجمالي':'Total')+'</span><span style="font-size:14px;font-weight:700;color:var(--text);">EGP '+total.toLocaleString()+'</span></div>';
+}
+function actHtml(a){
+  return '<div class="act-row"><div class="act-ico" style="background:'+a.bg+';"><i class="ti '+a.i+'" style="color:'+a.ic+';"></i></div><div class="act-body"><div class="act-title">'+a.t[L]+'</div><div class="act-sub">'+a.s[L]+'</div></div><div class="act-time">'+a.tm+'</div></div>';
+}
+
+// ═══════════════ LANGUAGE ═══════════════
+var TL_MAP={'txt-allactive':'allactive','txt-deployed':'deployed','txt-aunits':'aunits','txt-walbal':'walbal','txt-myunits':'myunits','txt-seeall':'seeall','txt-recentact':'recentact','txt-portrisks':'portrisks','txt-risknote':'risknote','txt-unitstitle':'unitstitle','txt-unitssub':'unitssub','txt-camtitle':'camtitle','txt-camsub':'camsub','txt-selcam':'selcam','txt-dashtitle':'dashtitle','txt-dashsub':'dashsub','txt-riskradar':'riskradar','txt-overallrisk':'overallrisk','txt-riskdesc':'riskdesc','txt-opscosts':'opscosts','txt-yieldperf':'yieldperf','txt-actual':'actual','txt-benchmark':'benchmark','txt-actlog':'actlog','txt-wallettitle':'wallettitle','txt-walletsub':'walletsub','txt-totbal':'totbal','txt-walready':'walready','txt-deposit':'deposit','txt-withdraw':'withdraw','txt-transfer':'transfer','txt-walalloc':'walalloc','txt-across3':'across3','txt-free':'free','txt-unalloc':'unalloc','txt-unitwallets':'unitwallets','txt-txhist':'txhist','txt-export':'export','txt-mktitle':'mktitle','txt-mksub':'mksub','txt-howtitle':'howtitle','txt-proftitle':'proftitle','txt-kyc':'kyc','txt-editprof':'editprof','txt-docs':'docs','txt-verified':'verified','txt-lang':'lang','txt-notifs':'notifs','txt-on':'on','txt-security':'security','txt-help':'help','txt-support':'support','txt-terms':'terms','txt-signout':'signout','nav-overview':'overview','nav-units':'units','nav-cameras':'cameras','nav-dashboard':'dashboard','nav-wallet':'wallet','nav-marketplace':'marketplace','nav-profile':'profile','sb-s1':'s1','sb-s2':'s2','sb-s3':'s3','sb-role':'sbRole','tb-sub':'tbsub'};
+
+function setLang(l){
+  L=l;
+  document.body.classList.toggle('rtl',l==='ar');
+  document.documentElement.lang=l;
+  document.documentElement.dir=l==='ar'?'rtl':'ltr';
+  ['d-en','d-ar','m-en','m-ar','p-en','p-ar'].forEach(function(id){
+    var el=document.getElementById(id);if(el)el.classList.toggle('on',id.endsWith(l==='en'?'en':'ar'));
+  });
+  applyTl();
+  renderAll();
+  if(PAGE==='cameras')renderCams();
+  if(PAGE==='units')renderUnits();
+}
+
+function applyTl(){
+  Object.keys(TL_MAP).forEach(function(id){var el=document.getElementById(id);if(el)el.textContent=t(TL_MAP[id]);});
+  var h=new Date().getHours();
+  var gk=h<12?'morning':h<18?'afternoon':'evening';
+  var g=document.getElementById('port-greet');if(g)g.textContent=t(gk);
+}
+
+// ═══════════════ SIDEBAR ═══════════════
+function openSb(){document.getElementById('sidebar').classList.add('open');document.getElementById('sb-overlay').classList.add('on');}
+function closeSb(){document.getElementById('sidebar').classList.remove('open');document.getElementById('sb-overlay').classList.remove('on');}
+
+// ═══════════════ INIT ═══════════════
+setTimeout(function(){renderAll();applyTl();},80);
+</script>
+</body>
+</html>
